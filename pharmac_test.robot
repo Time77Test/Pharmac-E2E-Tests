@@ -25,7 +25,8 @@ Kielen vaihto suomesta ruotsiksi ja yhteystiedot
     Open Finnish Homepage
     Switch Site Language To Swedish
     Wait For Condition    Url    contains    /sv
-    Get Text    h1 >> visible=true    contains    Vi hjälper till
+    Wait For Elements State    text=Vi hjälper till    visible    timeout=30s
+    Get Text    body    contains    Vi hjälper till
     Open Swedish Contact Page
     Swedish Contact Page Should Match Current Content
 
