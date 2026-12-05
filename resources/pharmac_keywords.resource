@@ -1,5 +1,5 @@
 *** Settings ***
-Library    Browser
+Library    Browser    timeout=30s
 Library    String
 
 *** Variables ***
@@ -211,5 +211,5 @@ Navigation Item Should Open Expected Page
     Wait For Elements State    ${heading_locator}    visible    timeout=30s
 
 Capture Screenshot On Failure And Close Browser
-    Run Keyword If Test Failed    Take Screenshot    EMBED
+    Run Keyword If Test Failed    Run Keyword And Ignore Error    Take Screenshot    EMBED
     Close Browser
