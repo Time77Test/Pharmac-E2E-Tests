@@ -118,6 +118,7 @@ Open Swedish Contact Page
 Switch Site Language To Swedish
     Wait For Elements State    ${SWEDISH_LANGUAGE_LINK}    visible    timeout=10s
     Click    ${SWEDISH_LANGUAGE_LINK}
+    Wait For Condition    Url    contains    /sv
 
 Open OmaPro Portal Login Page
     Wait For Elements State    ${OMAPRO_PORTAL_LINK}    visible    timeout=10s

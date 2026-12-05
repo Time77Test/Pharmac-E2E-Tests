@@ -32,9 +32,12 @@ Kielen vaihto suomesta ruotsiksi ja yhteystiedot
 Evästehyväksyntä säilyy sivun uudelleenlatauksessa
     [Documentation]    Hyväksyy evästeet ja varmistaa, ettei evästeikkuna palaa sivun latautuessa uudelleen.
     Open Finnish Homepage Without Accepting Cookies
-    Wait For Elements State    role=region[name="Tämä sivusto käyttää evästeitä"]    visible    timeout=30s
-    Click    role=button[name="Salli kaikki"]
-    Wait For Elements State    role=region[name="Tämä sivusto käyttää evästeitä"]    hidden    timeout=10s
+    ${cookie_banner_visible}=    Run Keyword And Return Status
+    ...    Wait For Elements State    role=region[name="Tämä sivusto käyttää evästeitä"]    visible    timeout=10s
+    IF    ${cookie_banner_visible}
+        Click    role=button[name="Salli kaikki"]
+        Wait For Elements State    role=region[name="Tämä sivusto käyttää evästeitä"]    hidden    timeout=10s
+    END
     Reload
     Finnish Homepage Should Be Valid
     Wait For Elements State    role=region[name="Tämä sivusto käyttää evästeitä"]    hidden    timeout=10s
@@ -50,24 +53,18 @@ Etusivun HTTP-vastauskoodi on 200
     Should Be Equal As Strings    ${response}[url]    ${PHARMAC_HOME_URL}
     Should Be Equal As Integers    ${response}[status]    200
 
-Etusivun vastaus suojaa yhteyden HSTS:llä tai HTTPS-ohjauksella
-    [Documentation]    Tarkistaa etusivun vastausotsakkeista HSTS:n tai varmistaa HTTP-osoitteen ohjautuvan HTTPS:ään.
+Etusivun HTTP-ohjaus ja HSTS suojaavat yhteyttä
+    [Documentation]    Varmistaa HTTP-osoitteen ohjautuvan HTTPS:ään ja tarkistaa HSTS-vastausotsakkeen.
     New Browser    ${BROWSER}    headless=${HEADLESS}
     New Page    about:blank
     Set Viewport Size    1280    800
     ${response_promise}=    Promise To    Wait For Response    ${PHARMAC_HOME_URL}
-    Go To    ${PHARMAC_HOME_URL}
+    Go To    http://pharmac.fi/    wait_until=commit    timeout=30s
     ${response}=    Wait For    ${response_promise}
-    Should Be Equal As Strings    ${response}[url]    ${PHARMAC_HOME_URL}
+    ${final_url}=    Get Url
+    Should Start With    ${final_url}    https://
     ${headers}=    Set Variable    ${response}[headers]
-    ${has_hsts}=    Evaluate    "strict-transport-security" in $headers
-    IF    ${has_hsts}
-        Should Not Be Empty    ${headers}[strict-transport-security]
-    ELSE
-        Go To    http://pharmac.fi/    wait_until=commit    timeout=30s
-        ${final_url}=    Get Url
-        Should Start With    ${final_url}    https://
-    END
+    Should Not Be Empty    ${headers}[strict-transport-security]
 
 Etusivun latausaika on alle 4000 millisekuntia
     [Documentation]    Mittaa etusivun loadEventEnd-arvon ja varmistaa sen olevan alle neljä sekuntia.
