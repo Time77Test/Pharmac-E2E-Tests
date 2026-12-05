@@ -24,7 +24,8 @@ Kielen vaihto suomesta ruotsiksi ja yhteystiedot
     [Tags]    sv    language-switch
     Open Finnish Homepage
     Switch Site Language To Swedish
-    Swedish Homepage Should Be Valid
+    Wait For Condition    Url    contains    /sv
+    Get Text    h1    contains    Vi hjälper till
     Open Swedish Contact Page
     Swedish Contact Page Should Match Current Content
 
