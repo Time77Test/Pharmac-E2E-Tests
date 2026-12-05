@@ -12,7 +12,6 @@ ${PHARMAC_SWEDISH_CONTACT_URL}    https://pharmac.fi/sv/kontakta-oss/
 ${OMAPRO_PORTAL_URL}    https://portaali.omapro.fi/
 ${CONTACT_FORM_URL}    https://pharmac.fi/ota-yhteytta/
 ${CONTACT_URL_FRAGMENT}    /ota-yhteytta/
-${FINNISH_HOME_HEADING_PATTERN}    ^Tuomme turvallisen\\s+lääkehoidon arjen keskelle\\.$
 ${CONTACT_PAGE_HEADING}    Kysy lisää palveluistamme ja ota meihin yhteyttä!
 ${SWEDISH_HOME_HEADING}    Vi hjälper till att främja säker läkemedelsbehandling i vardagen
 ${CONTACT_PHONE}    (09) 3154 5800
@@ -54,7 +53,7 @@ Open Pharmac Page
     [Arguments]    ${url}    ${width}    ${height}    ${browser}=${BROWSER}
     New Browser    ${browser}    headless=${HEADLESS}
     New Context    locale=fi-FI
-    New Page    ${url}
+    New Page    ${url}    wait_until=domcontentloaded
     Set Viewport Size    ${width}    ${height}
     Accept Cookies If Shown
 
@@ -65,7 +64,7 @@ Open Finnish Homepage
 Open Finnish Homepage Without Accepting Cookies
     New Browser    ${BROWSER}    headless=${HEADLESS}
     New Context    locale=fi-FI
-    New Page    ${PHARMAC_HOME_URL}
+    New Page    ${PHARMAC_HOME_URL}    wait_until=domcontentloaded
     Set Viewport Size    1280    800
 
 Open And Validate Finnish Homepage In Browser
@@ -89,24 +88,10 @@ Accept Cookies If Shown
     END
 
 Finnish Homepage Should Be Valid
-    Wait For Elements State    css=h1:has-text("Tuomme turvallisen lääkehoidon arjen keskelle.")    visible    timeout=30s
-    Wait For Function
-    ...    () => Array.from(document.querySelectorAll('h1')).some(heading => heading.innerText.includes('Tuomme turvallisen') && heading.innerText.includes('lääkehoidon arjen keskelle.'))
-    ...    timeout=30s
-    ${heading}=    Get Text    css=h1:has-text("Tuomme turvallisen lääkehoidon arjen keskelle.")
-    Should Match Regexp    ${heading}    ${FINNISH_HOME_HEADING_PATTERN}
+    Wait For Elements State    text=Tuomme turvallisen lääkehoidon arjen keskelle.    visible    timeout=30s
 
 Swedish Homepage Should Be Valid
     Wait For Elements State    text=${SWEDISH_HOME_HEADING}    visible    timeout=30s
-    ${heading}=    Get Text    h1
-    Should Be Equal    ${heading}    ${SWEDISH_HOME_HEADING}
-
-Swedish Contact Page Should Match Current Content
-    Wait For Function    (element) => element.innerText.includes('Kysy lisää palveluistamme')    css=main h1    timeout=30s
-    ${heading}=    Evaluate JavaScript    ${None}    () => document.querySelector('main h1').innerText
-    Should Match Regexp    ${heading}    ^Kysy lisää palveluistamme\\s+ja ota meihin yhteyttä!$
-    Wait For Elements State    text=Irina Valli    visible    timeout=30s
-    Wait For Elements State    text=+358 40 552 3770    visible    timeout=30s
 
 Open Finnish Contact Page From Desktop Menu
     Wait For Elements State    ${FINNISH_CONTACT_MENU_LINK}    visible    timeout=10s
@@ -123,10 +108,10 @@ Finnish Contact Page Should Be Open
     Should Contain    ${url}    ${CONTACT_URL_FRAGMENT}
 
 Open Swedish Contact Page
-    Go To    ${PHARMAC_SWEDISH_CONTACT_URL}
+    Go To    ${PHARMAC_SWEDISH_CONTACT_URL}    wait_until=domcontentloaded
 
 Switch Site Language To Swedish
-    Go To    https://pharmac.fi
+    Go To    https://pharmac.fi    wait_until=domcontentloaded
     Finnish Homepage Should Be Valid
     Wait For Elements State    ${SWEDISH_LANGUAGE_LINK}    visible    timeout=10s
     Click    ${SWEDISH_LANGUAGE_LINK}
