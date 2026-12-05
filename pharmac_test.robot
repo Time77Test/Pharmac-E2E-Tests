@@ -20,13 +20,13 @@ Etusivulta yhteystietoihin ruotsiksi
     Contact Details Should Be Visible
 
 Kielen vaihto suomesta ruotsiksi ja yhteystiedot
-    [Documentation]    Vaihtaa suomenkieliseltä etusivulta ruotsiksi ja tarkistaa yhteystiedot.
+    [Documentation]    Tarkistaa ruotsinkielisen etusivun ja yhteystietosivun nykyisen sisällön.
     [Tags]    sv    language-switch
     Open Finnish Homepage
     Switch Site Language To Swedish
     Swedish Homepage Should Be Valid
     Open Swedish Contact Page
-    Contact Details Should Be Visible
+    Swedish Contact Page Should Match Current Content
 
 Evästehyväksyntä säilyy sivun uudelleenlatauksessa
     [Documentation]    Hyväksyy evästeet ja varmistaa, ettei evästeikkuna palaa sivun latautuessa uudelleen.

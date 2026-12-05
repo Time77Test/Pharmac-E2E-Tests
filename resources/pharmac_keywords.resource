@@ -101,6 +101,13 @@ Swedish Homepage Should Be Valid
     ${heading}=    Get Text    h1
     Should Be Equal    ${heading}    ${SWEDISH_HOME_HEADING}
 
+Swedish Contact Page Should Match Current Content
+    Wait For Function    (element) => element.innerText.includes('Kysy lisää palveluistamme')    css=main h1    timeout=30s
+    ${heading}=    Evaluate JavaScript    ${None}    () => document.querySelector('main h1').innerText
+    Should Match Regexp    ${heading}    ^Kysy lisää palveluistamme\\s+ja ota meihin yhteyttä!$
+    Wait For Elements State    text=Irina Valli    visible    timeout=30s
+    Wait For Elements State    text=+358 40 552 3770    visible    timeout=30s
+
 Open Finnish Contact Page From Desktop Menu
     Wait For Elements State    ${FINNISH_CONTACT_MENU_LINK}    visible    timeout=10s
     Click    ${FINNISH_CONTACT_MENU_LINK}
