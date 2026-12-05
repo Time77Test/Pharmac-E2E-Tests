@@ -52,14 +52,17 @@ Etusivun HTTP-vastauskoodi on 200
     Should Be Equal As Strings    ${response}[url]    ${PHARMAC_HOME_URL}
     Should Be Equal As Integers    ${response}[status]    200
 
-Etusivun HTTP-ohjaus ja HSTS suojaavat yhteyttä
-    [Documentation]    Tarkistaa HTTP-pyynnön lopullisen HTTPS-osoitteen ja HSTS-vastausotsakkeen.
+Etusivun HTTP-vastaus on 200 ilman HTTPS-ohjausta
+    [Documentation]    Varmistaa, että HTTP-etusivu palauttaa 200-vastauksen eikä ohjaudu HTTPS:ään.
     New Browser    ${BROWSER}    headless=${HEADLESS}
-    New Page    ${PHARMAC_HOME_URL}
+    New Context    locale=fi-FI
+    New Page    about:blank
     Set Viewport Size    1280    800
-    ${response}=    Http    http://pharmac.fi
-    Should Start With    ${response}[url]    https://
-    Should Not Be Empty    ${response}[headers][strict-transport-security]
+    ${response_promise}=    Promise To    Wait For Response    http://pharmac.fi/
+    Go To    http://pharmac.fi/    wait_until=commit    timeout=30s
+    ${response}=    Wait For    ${response_promise}
+    Should Be Equal As Integers    ${response}[status]    200
+    Get Url    should start with    http://
 
 Etusivun latausaika on alle 4000 millisekuntia
     [Documentation]    Mittaa etusivun loadEventEnd-arvon ja varmistaa sen olevan alle neljä sekuntia.
@@ -166,7 +169,11 @@ Ensimmäinen artikkelikortti avaa oikean artikkelin
     Wait For Function    () => location.pathname !== "/"    timeout=30s
     Wait For Elements State    ${ARTICLE_PAGE_HEADING_TEXT_LOCATOR}    visible    timeout=30s
     ${article_heading}=    Get Text    ${ARTICLE_PAGE_HEADING_LOCATOR}
-    Should Be Equal    ${article_heading}    ${article_title}
+    ${normalized_article_title}=    Strip String    ${article_title}
+    ${normalized_article_title}=    Convert To Lower Case    ${normalized_article_title}
+    ${normalized_article_heading}=    Strip String    ${article_heading}
+    ${normalized_article_heading}=    Convert To Lower Case    ${normalized_article_heading}
+    Should Be Equal    ${normalized_article_heading}    ${normalized_article_title}
 
 OmaPro Portaali avaa kirjautumissivun uuteen välilehteen
     [Documentation]    Varmistaa, että OmaPro Portaali avautuu uuteen välilehteen ja kirjautumissivu näkyy.

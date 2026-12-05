@@ -1,5 +1,6 @@
 *** Settings ***
 Library    Browser
+Library    String
 
 *** Variables ***
 ${BROWSER}    chromium
@@ -52,6 +53,7 @@ ${ARTICLE_PAGE_HEADING_TEXT_LOCATOR}    css=h1.ph-caption-title span.ph-appear
 Open Pharmac Page
     [Arguments]    ${url}    ${width}    ${height}    ${browser}=${BROWSER}
     New Browser    ${browser}    headless=${HEADLESS}
+    New Context    locale=fi-FI
     New Page    ${url}
     Set Viewport Size    ${width}    ${height}
     Accept Cookies If Shown
@@ -62,6 +64,7 @@ Open Finnish Homepage
 
 Open Finnish Homepage Without Accepting Cookies
     New Browser    ${BROWSER}    headless=${HEADLESS}
+    New Context    locale=fi-FI
     New Page    ${PHARMAC_HOME_URL}
     Set Viewport Size    1280    800
 
