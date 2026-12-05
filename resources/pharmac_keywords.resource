@@ -53,7 +53,7 @@ Open Pharmac Page
     [Arguments]    ${url}    ${width}    ${height}    ${browser}=${BROWSER}
     New Browser    ${browser}    headless=${HEADLESS}
     New Context    locale=fi-FI
-    New Page    ${url}    wait_until=domcontentloaded
+    New Page    ${url}    wait_until=commit
     Set Viewport Size    ${width}    ${height}
     Accept Cookies If Shown
 
@@ -64,7 +64,7 @@ Open Finnish Homepage
 Open Finnish Homepage Without Accepting Cookies
     New Browser    ${BROWSER}    headless=${HEADLESS}
     New Context    locale=fi-FI
-    New Page    ${PHARMAC_HOME_URL}    wait_until=domcontentloaded
+    New Page    ${PHARMAC_HOME_URL}    wait_until=commit
     Set Viewport Size    1280    800
 
 Open And Validate Finnish Homepage In Browser
@@ -108,10 +108,10 @@ Finnish Contact Page Should Be Open
     Should Contain    ${url}    ${CONTACT_URL_FRAGMENT}
 
 Open Swedish Contact Page
-    Go To    ${PHARMAC_SWEDISH_CONTACT_URL}    wait_until=domcontentloaded
+    Go To    ${PHARMAC_SWEDISH_CONTACT_URL}    wait_until=commit
 
 Switch Site Language To Swedish
-    Go To    https://pharmac.fi    wait_until=domcontentloaded
+    Go To    https://pharmac.fi    wait_until=commit
     Finnish Homepage Should Be Valid
     Wait For Elements State    ${SWEDISH_LANGUAGE_LINK}    visible    timeout=10s
     Click    ${SWEDISH_LANGUAGE_LINK}
