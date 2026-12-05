@@ -1,3 +1,5 @@
+[![Robot Framework Tests](https://github.com/Time77Test/Pharmac-E2E-Tests/actions/workflows/robot-tests.yml/badge.svg)](https://github.com/Time77Test/Pharmac-E2E-Tests/actions/workflows/robot-tests.yml)
+
 # Pharmac Robot Framework Tests
 
 Browser-based end-to-end tests for [pharmac.fi](https://pharmac.fi/), built with Robot Framework and the Browser library (Playwright).
