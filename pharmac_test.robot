@@ -23,7 +23,6 @@ Kielen vaihto suomesta ruotsiksi ja yhteystiedot
     [Documentation]    Vaihtaa suomenkieliseltä etusivulta ruotsiksi ja tarkistaa yhteystiedot.
     [Tags]    sv    language-switch
     Open Finnish Homepage
-    Finnish Homepage Should Be Valid
     Switch Site Language To Swedish
     Swedish Homepage Should Be Valid
     Open Swedish Contact Page
@@ -54,17 +53,13 @@ Etusivun HTTP-vastauskoodi on 200
     Should Be Equal As Integers    ${response}[status]    200
 
 Etusivun HTTP-ohjaus ja HSTS suojaavat yhteyttä
-    [Documentation]    Varmistaa HTTP-osoitteen ohjautuvan HTTPS:ään ja tarkistaa HSTS-vastausotsakkeen.
+    [Documentation]    Tarkistaa HTTP-pyynnön lopullisen HTTPS-osoitteen ja HSTS-vastausotsakkeen.
     New Browser    ${BROWSER}    headless=${HEADLESS}
-    New Page    about:blank
+    New Page    ${PHARMAC_HOME_URL}
     Set Viewport Size    1280    800
-    ${response_promise}=    Promise To    Wait For Response    ${PHARMAC_HOME_URL}
-    Go To    http://pharmac.fi/    wait_until=commit    timeout=30s
-    ${response}=    Wait For    ${response_promise}
-    ${final_url}=    Get Url
-    Should Start With    ${final_url}    https://
-    ${headers}=    Set Variable    ${response}[headers]
-    Should Not Be Empty    ${headers}[strict-transport-security]
+    ${response}=    Http    http://pharmac.fi
+    Should Start With    ${response}[url]    https://
+    Should Not Be Empty    ${response}[headers][strict-transport-security]
 
 Etusivun latausaika on alle 4000 millisekuntia
     [Documentation]    Mittaa etusivun loadEventEnd-arvon ja varmistaa sen olevan alle neljä sekuntia.

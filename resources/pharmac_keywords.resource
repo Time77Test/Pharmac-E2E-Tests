@@ -19,7 +19,7 @@ ${CONTACT_ADDRESS}    Rajatorpantie 41 C
 ${REQUIRED_FIELD_ERROR}    Tämä on pakollinen kenttä.
 ${FINNISH_CONTACT_MENU_LINK}    nav >> role=link[name="Ota yhteyttä"]
 ${CONTACT_HERO_LINK}    a[href="https://pharmac.fi/ota-yhteytta/"]:visible
-${SWEDISH_LANGUAGE_LINK}    a[href="https://pharmac.fi/sv/"]:visible
+${SWEDISH_LANGUAGE_LINK}    a[href*="/sv"] >> visible=true >> nth=0
 ${OMAPRO_PORTAL_LINK}    css=a[href="https://portaali.omapro.fi/"]:visible
 ${OMAPRO_WELCOME_HEADING}    Tervetuloa OmaPro Portaaliin
 ${OMAPRO_LOGIN_BUTTON}    role=button[name="Kirjaudu sisään"]
@@ -116,9 +116,12 @@ Open Swedish Contact Page
     Go To    ${PHARMAC_SWEDISH_CONTACT_URL}
 
 Switch Site Language To Swedish
+    Go To    https://pharmac.fi
+    Finnish Homepage Should Be Valid
     Wait For Elements State    ${SWEDISH_LANGUAGE_LINK}    visible    timeout=10s
     Click    ${SWEDISH_LANGUAGE_LINK}
     Wait For Condition    Url    contains    /sv
+    Get Url    contains    /sv
 
 Open OmaPro Portal Login Page
     Wait For Elements State    ${OMAPRO_PORTAL_LINK}    visible    timeout=10s
