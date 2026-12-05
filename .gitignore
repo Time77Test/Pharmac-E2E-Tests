@@ -1,0 +1,12 @@
+# Robot Framework reports and browser artifacts
+log.html
+report.html
+output.xml
+browser/
+results/
+
+# Python and local tooling
+__pycache__/
+.venv/
+.robotcode_cache/
+.playwright-mcp/

@@ -1,0 +1,53 @@
+name: Robot Framework Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pharmac-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Install Playwright browsers
+        run: python -m Browser.entry init chromium firefox --with-deps
+
+      - name: Run Pharmac suites
+        run: |
+          python -m robot \
+            --include pharmac \
+            --variable HEADLESS:True \
+            --outputdir results \
+            pharmac_test.robot \
+            pharmac_navigation.robot \
+            pharmac_form_validation.robot \
+            pharmac_cross_browser.robot
+
+      - name: Upload Robot Framework reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-framework-results
+          path: |
+            results/log.html
+            results/report.html
+            results/output.xml
+          if-no-files-found: ignore
