@@ -12,7 +12,7 @@ Browser-based end-to-end tests for [pharmac.fi](https://pharmac.fi/), built with
 - `pharmac_form_validation.robot` uses `Test Template` to check invalid and empty form inputs.
 - `pharmac_cross_browser.robot` uses `Test Template` to validate the homepage in Chromium and Firefox.
 
-The suites include responsive checks for a mobile-sized viewport and accessibility checks for keyboard focus and the semantic page heading. `kokeilua/` and `Q-Factory_test/` contain separate examples and are not included in the Pharmac CI job.
+The suites include responsive checks for a mobile-sized viewport and accessibility checks for keyboard focus and the semantic page heading. 
 
 ## Requirements
 
