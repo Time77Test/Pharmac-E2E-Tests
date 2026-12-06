@@ -12,7 +12,7 @@ Browser-based end-to-end tests for [pharmac.fi](https://pharmac.fi/), built with
 - `pharmac_form_validation.robot` uses `Test Template` to check empty and whitespace-only names, reject missing phone and message values, and ensure a valid name is not rejected.
 - `pharmac_cross_browser.robot` uses `Test Template` to validate the homepage in Chromium and Firefox.
 
-The suites include responsive checks for a mobile-sized viewport and accessibility checks for keyboard focus and the semantic page heading
+The suites include responsive checks for a mobile-sized viewport and accessibility checks for keyboard focus and the semantic page heading.
 
 ## Requirements
 
