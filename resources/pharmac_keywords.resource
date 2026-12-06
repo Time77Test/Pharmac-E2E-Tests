@@ -32,6 +32,8 @@ ${CONTACT_SECTION_LINK}    a[href="#intro"]
 ${CONTACT_ADDRESS_LOCATOR}    css=.tt-contact-info li:has-text("Rajatorpantie 41 C")
 ${CONTACT_INFO_LOCATOR}    css=.tt-contact-info
 ${NAME_FIELD_LOCATOR}    css=#nf-field-6
+${PHONE_FIELD_LOCATOR}    css=#nf-field-8
+${MESSAGE_FIELD_LOCATOR}    css=#nf-field-9
 ${FORM_SUBMIT_BUTTON}    css=#nf-field-11
 ${NAME_ERROR_LOCATOR}    css=#nf-error-6
 ${PHONE_ERROR_LOCATOR}    css=#nf-error-8
@@ -170,6 +172,33 @@ Nimi Field Should Show Required Error
     Click    ${FORM_SUBMIT_BUTTON}
     Wait For Elements State    css=#nf-error-6:has-text("${REQUIRED_FIELD_ERROR}")    visible    timeout=20s
     ${error}=    Get Text    ${NAME_ERROR_LOCATOR}
+    Should Be Equal    ${error}    ${REQUIRED_FIELD_ERROR}
+
+Nimi Field Should Not Show Required Error
+    [Arguments]    ${value}
+    Fill Text    ${NAME_FIELD_LOCATOR}    ${value}
+    Click    ${FORM_SUBMIT_BUTTON}
+    Wait For Elements State    ${PHONE_ERROR_LOCATOR}    visible    timeout=20s
+    Wait For Elements State    ${MESSAGE_ERROR_LOCATOR}    visible    timeout=20s
+    Wait For Elements State    ${NAME_ERROR_LOCATOR}    hidden    timeout=5s
+
+Phone Field Should Show Required Error
+    [Arguments]    ${valid_name}
+    Fill Text    ${NAME_FIELD_LOCATOR}    ${valid_name}
+    Fill Text    ${MESSAGE_FIELD_LOCATOR}    Testiviesti
+    Submit Form And Check Required Error    ${PHONE_ERROR_LOCATOR}
+
+Message Field Should Show Required Error
+    [Arguments]    ${valid_name}
+    Fill Text    ${NAME_FIELD_LOCATOR}    ${valid_name}
+    Fill Text    ${PHONE_FIELD_LOCATOR}    0401234567
+    Submit Form And Check Required Error    ${MESSAGE_ERROR_LOCATOR}
+
+Submit Form And Check Required Error
+    [Arguments]    ${error_locator}
+    Click    ${FORM_SUBMIT_BUTTON}
+    Wait For Elements State    ${error_locator}    visible    timeout=20s
+    ${error}=    Get Text    ${error_locator}
     Should Be Equal    ${error}    ${REQUIRED_FIELD_ERROR}
 
 Open Mobile Menu

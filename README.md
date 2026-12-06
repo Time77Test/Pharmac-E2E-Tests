@@ -9,10 +9,10 @@ Browser-based end-to-end tests for [pharmac.fi](https://pharmac.fi/), built with
 - `resources/pharmac_keywords.resource` contains shared page locators, browser configuration, and reusable page actions and assertions. It follows the Page Object Model by keeping page-specific details out of the test cases.
 - `pharmac_test.robot` covers homepage and contact flows, cookies, links and PDFs, page responses, performance, and keyboard accessibility.
 - `pharmac_navigation.robot` uses `Test Template` for data-driven navigation checks.
-- `pharmac_form_validation.robot` uses `Test Template` to check invalid and empty form inputs.
+- `pharmac_form_validation.robot` uses `Test Template` to check empty and whitespace-only names, reject missing phone and message values, and ensure a valid name is not rejected.
 - `pharmac_cross_browser.robot` uses `Test Template` to validate the homepage in Chromium and Firefox.
 
-The suites include responsive checks for a mobile-sized viewport and accessibility checks for keyboard focus and the semantic page heading. `kokeilua/` and `Q-Factory_test/` contain separate examples and are not included in the Pharmac CI job.
+The suites include responsive checks for a mobile-sized viewport and accessibility checks for keyboard focus and the semantic page heading
 
 ## Requirements
 
